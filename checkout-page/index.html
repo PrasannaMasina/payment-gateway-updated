@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .checkout {
+      background: #fff;
+      padding: 24px;
+      width: 360px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    .amount {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    .status {
+      margin-top: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout">
+    <h2>Checkout</h2>
+
+    <div class="amount" id="amount">Loading...</div>
+
+    <select id="method">
+      <option value="upi">UPI</option>
+      <option value="card">Card</option>
+    </select>
+
+    <div id="upi-section">
+      <input id="vpa" placeholder="UPI ID (user@paytm)" />
+    </div>
+
+    <div id="card-section" style="display:none">
+      <input placeholder="Card Number" id="card_number" />
+      <input placeholder="Expiry Month (MM)" id="expiry_month" />
+      <input placeholder="Expiry Year (YYYY)" id="expiry_year" />
+      <input placeholder="CVV" id="cvv" />
+      <input placeholder="Card Holder Name" id="holder_name" />
+    </div>
+
+    <button onclick="pay()">Pay Now</button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
